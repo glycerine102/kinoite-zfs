@@ -2,15 +2,16 @@
 ARG FEDORA_VERSION=45
 ARG KERNEL_VERSION=7.2.11-300.fc45
 ARG CALVER_VERSION=20261101.1
+ARG COREOS_BRANCH=stable
 
 FROM scratch AS ctx
 COPY build_files /
 
 # https://github.com/ublue-os/akmods/pkgs/container/akmods/versions
-FROM ghcr.io/ublue-os/akmods:coreos-testing-"${FEDORA_VERSION}"-"${KERNEL_VERSION}" AS akmods
+FROM ghcr.io/ublue-os/akmods:coreos-${COREOS_BRANCH}-"${FEDORA_VERSION}"-"${KERNEL_VERSION}" AS akmods
 
 # https://github.com/ublue-os/akmods/pkgs/container/akmods-zfs/versions
-FROM ghcr.io/ublue-os/akmods-zfs:coreos-testing-"${FEDORA_VERSION}"-"${KERNEL_VERSION}" AS akmods-zfs
+FROM ghcr.io/ublue-os/akmods-zfs:coreos-${COREOS_BRANCH}-"${FEDORA_VERSION}"-"${KERNEL_VERSION}" AS akmods-zfs
 
 # https://github.com/ublue-os/main/pkgs/container/kinoite-main/versions
 FROM ghcr.io/ublue-os/kinoite-main:"${FEDORA_VERSION}-${CALVER_VERSION}" AS base
