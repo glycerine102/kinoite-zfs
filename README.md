@@ -7,12 +7,16 @@ Meant to be used as a base for other desktop images.
 
 ## ZFS Versioning
 
-Currently on ZFS 2.4 which is only available on `testing`.
-Once 2.4 arrives on the stable channel,
-the bases for akmods images can be switched back to `stable`.
+Currently using ZFS 2.4 from `stable`.
+Periodic checks should occur to verify the availability of `akmods` and the kernel version.
+
+```
+ublue-os/akmods-zfs:coreos-stable-45-7.2.11-300.fc45.x86_64
+```
 
 A `mise` script can be ran to determine the best version combos
 based on the available akmods, kernel, and zfs versions.
+
 Example:
 
 ```bash
