@@ -6,6 +6,8 @@ on:
       - main
     paths-ignore:
       - "**/README.md"
+  schedule:
+    - cron: "47 6 * * 0"
   workflow_dispatch:
 
 env:
